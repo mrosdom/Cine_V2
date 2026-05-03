@@ -5,6 +5,7 @@ import _DAM.Cine_V2.dto.pelicula.PeliculaOutputDTO;
 import _DAM.Cine_V2.servicio.PeliculaService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,17 +30,20 @@ public class PeliculaController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PeliculaOutputDTO> create(@Valid @RequestBody PeliculaInputDTO peliculaDTO) {
         return new ResponseEntity<>(peliculaService.save(peliculaDTO), HttpStatus.CREATED);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PeliculaOutputDTO> update(@PathVariable Long id,
             @Valid @RequestBody PeliculaInputDTO peliculaDTO) {
         return ResponseEntity.ok(peliculaService.update(id, peliculaDTO));
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         peliculaService.deleteById(id);
         return ResponseEntity.noContent().build();

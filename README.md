@@ -100,16 +100,28 @@ erDiagram
 
 ## ⚙️ Configuración y Ejecución
 
-1. **Clonar el repositorio**:
+### 🐳 Con Docker (Recomendado)
+Para levantar la base de datos de forma rápida y sencilla:
+
+1. **Levantar contenedores**:
    ```bash
-   git clone https://github.com/AminHarouEdu/Cine_V2_Base.git
+   docker-compose up -d
    ```
-2. **Configurar la base de datos**:
-   Asegúrate de tener PostgreSQL corriendo y configurar tus credenciales en `src/main/resources/application.properties`.
-3. **Ejecutar el proyecto**:
+   *Esto descargará la imagen de PostgreSQL y configurará la base de datos automáticamente.*
+
+2. **Ejecutar el proyecto**:
    ```bash
    ./mvnw spring-boot:run
    ```
+
+### 🛠️ Configuración Manual
+Si prefieres no usar Docker:
+1. **Configurar la base de datos**: Asegúrate de tener PostgreSQL corriendo y configura tus credenciales en `src/main/resources/application.properties`.
+2. **Ejecutar el proyecto**:
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
 
 
 ## 📝 Tareas del Alumno

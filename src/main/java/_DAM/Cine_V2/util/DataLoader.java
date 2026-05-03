@@ -21,6 +21,7 @@ public class DataLoader implements CommandLineRunner {
         private final PeliculaRepository peliculaRepository;
         private final SalaRepository salaRepository;
         private final FuncionRepository funcionRepository;
+        private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
         @Override
         public void run(String... args) throws Exception {
@@ -35,7 +36,7 @@ public class DataLoader implements CommandLineRunner {
                 // Users
                 Usuario admin = Usuario.builder()
                                 .email("admin@cine.com")
-                                .password("admin") // Plain text for demo
+                                .password(passwordEncoder.encode("admin")) 
                                 .enabled(true)
                                 .roles(Set.of(roleAdmin))
                                 .build();
@@ -43,7 +44,7 @@ public class DataLoader implements CommandLineRunner {
 
                 Usuario user = Usuario.builder()
                                 .email("user@cine.com")
-                                .password("user")
+                                .password(passwordEncoder.encode("user"))
                                 .enabled(true)
                                 .roles(Set.of(roleUser))
                                 .build();
